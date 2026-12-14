@@ -106,7 +106,20 @@ export default function FieldstonePage() {
     { id: 'layer-rain', label: 'Rainfall Radar', icon: <Droplets size={14} />, active: selectedLayer === 'rainfall', onClick: () => setSelectedLayer('rainfall') },
     { id: 'layer-temp', label: 'Surface Temp', icon: <Thermometer size={14} />, active: selectedLayer === 'temp', onClick: () => setSelectedLayer('temp') },
     { id: 'layer-ndvi', label: 'MODIS NDVI', icon: <Layers size={14} />, active: selectedLayer === 'ndvi', onClick: () => setSelectedLayer('ndvi') },
-    { id: 'toggle-panel', label: 'Toggle Analysis Panel', icon: <PanelRight size={14} />, active: showInspector, onClick: () => setShowInspector((v) => !v) },
+    {
+      id: 'toggle-panel',
+      label: 'Toggle Analysis Panel',
+      icon: <PanelRight size={14} />,
+      active: showInspector,
+      onClick: () => {
+        if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+          setMobileTab((t) => (t === 'panel' ? 'map' : 'panel'));
+          setShowInspector(true);
+        } else {
+          setShowInspector((v) => !v);
+        }
+      },
+    },
   ];
 
   const toolbarCenter = (
@@ -181,20 +194,18 @@ export default function FieldstonePage() {
             <MapInterface selectedLayer={selectedLayer} onPolygonChange={handlePolygonChange} />
           </div>
 
-          {showInspector && (
-            <div
-              className={`${styles.panelContainer} ${mobileTab !== 'panel' ? styles.mobileHidden : ''}`}
-            >
-              <DashboardPanel
-                hasPolygon={!!polygonData}
-                isAnalyzing={isAnalyzing}
-                onAnalyze={handleAnalyze}
-                result={analysisResult}
-                analysisMode={analysisMode}
-                onModeChange={setAnalysisMode}
-              />
-            </div>
-          )}
+          <div
+            className={`${styles.panelContainer} ${!showInspector ? styles.desktopHidden : ''} ${mobileTab !== 'panel' ? styles.mobileHidden : ''}`}
+          >
+            <DashboardPanel
+              hasPolygon={!!polygonData}
+              isAnalyzing={isAnalyzing}
+              onAnalyze={handleAnalyze}
+              result={analysisResult}
+              analysisMode={analysisMode}
+              onModeChange={setAnalysisMode}
+            />
+          </div>
         </div>
 
         {toastMsg && (

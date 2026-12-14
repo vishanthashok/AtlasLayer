@@ -57,8 +57,12 @@ export default function ParcelisPage() {
       icon: <PanelRight size={14} />,
       active: showInspector,
       onClick: () => {
-        setShowInspector((v) => !v);
-        setMobileTab('panel');
+        if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+          setMobileTab((t) => (t === 'panel' ? 'map' : 'panel'));
+          setShowInspector(true);
+        } else {
+          setShowInspector((v) => !v);
+        }
       },
     },
   ];
@@ -120,17 +124,15 @@ export default function ParcelisPage() {
           <div className={`${styles.mapContainer} ${mobileTab !== 'map' ? styles.mobileHidden : ''}`}>
             <ParcelisMap onAnalyze={handleAnalyze} isAnalyzing={isAnalyzing} />
           </div>
-          {showInspector && (
-            <div
-              className={`${styles.panelContainer} ${mobileTab !== 'panel' ? styles.mobileHidden : ''}`}
-            >
-              <ParcelisPanel
-                isAnalyzing={isAnalyzing}
-                analysisResult={analysisResult}
-                error={error}
-              />
-            </div>
-          )}
+          <div
+            className={`${styles.panelContainer} ${!showInspector ? styles.desktopHidden : ''} ${mobileTab !== 'panel' ? styles.mobileHidden : ''}`}
+          >
+            <ParcelisPanel
+              isAnalyzing={isAnalyzing}
+              analysisResult={analysisResult}
+              error={error}
+            />
+          </div>
         </div>
       </div>
     </MavenShell>

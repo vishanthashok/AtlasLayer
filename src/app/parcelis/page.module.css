@@ -61,6 +61,12 @@
   /* overridden on mobile */
 }
 
+@media (min-width: 769px) {
+  .desktopHidden {
+    display: none;
+  }
+}
+
 @media (max-width: 1024px) {
   .panelContainer {
     width: 340px;
