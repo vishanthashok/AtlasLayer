@@ -28,7 +28,57 @@
   text-transform: uppercase;
   font-weight: 700;
   color: var(--bp-blue-4);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.lookupForm {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.lookupInput {
+  flex: 1;
+  min-width: 0;
+  background: var(--bp-dark-3);
+  border: 1px solid var(--bp-border);
+  border-radius: 3px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  color: var(--bp-light-3);
+  font-family: var(--font-sans);
+  outline: none;
+}
+
+.lookupInput:focus {
+  border-color: var(--bp-blue-4);
+}
+
+.lookupInput::placeholder {
+  color: var(--bp-gray-3);
+}
+
+.lookupBtn {
+  padding: 7px 14px;
+  background: var(--bp-blue-3);
+  border: 1px solid var(--bp-blue-4);
+  border-radius: 3px;
+  color: #fff;
+  font-family: var(--font-code);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.lookupBtn:hover:not(:disabled) {
+  background: var(--bp-blue-4);
+}
+
+.lookupBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .addressHeader {
