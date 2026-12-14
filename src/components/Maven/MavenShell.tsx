@@ -87,7 +87,7 @@ export function MavenShell({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey && e.code === 'Space') || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'p')) {
+      if (e.ctrlKey && e.code === 'Space') {
         e.preventDefault();
         if (onSearchClick) onSearchClick();
         else setQuickOpen((v) => !v);
