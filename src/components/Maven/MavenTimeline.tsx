@@ -112,7 +112,10 @@ export function MavenTimeline({
           <button
             type="button"
             className={styles.toolBtn}
-            onClick={() => setProgress(0.96)}
+            onClick={() => {
+              setPlaying(false);
+              setProgress(0.96);
+            }}
             title="Jump to live"
             aria-label="Jump to live"
           >
@@ -148,6 +151,22 @@ export function MavenTimeline({
               ref={trackAreaRef}
               className={styles.trackArea}
               onClick={handleScrub}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') {
+                  e.preventDefault();
+                  setProgress((p) => Math.max(0.01, p - 0.05));
+                } else if (e.key === 'ArrowRight') {
+                  e.preventDefault();
+                  setProgress((p) => Math.min(0.99, p + 0.05));
+                } else if (e.key === 'Home') {
+                  e.preventDefault();
+                  setProgress(0.01);
+                } else if (e.key === 'End') {
+                  e.preventDefault();
+                  setPlaying(false);
+                  setProgress(0.99);
+                }
+              }}
               role="slider"
               aria-label="Timeline scrubber"
               aria-valuemin={0}
