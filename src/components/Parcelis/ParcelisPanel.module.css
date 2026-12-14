@@ -1,12 +1,12 @@
 .panel {
-  padding: 20px 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 0;
-  background: #0b0f15;
+  background: var(--bp-dark-2);
   min-height: 100%;
-  font-family: 'Inter', sans-serif;
-  color: #94a3b8;
+  font-family: var(--font-sans);
+  color: var(--bp-light-1);
 }
 
 /* Section headers */

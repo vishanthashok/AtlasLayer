@@ -1,7 +1,7 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useState, type FormEvent } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   cadSiteUrl,
   guessedCadSiteUrl,
@@ -103,9 +103,18 @@ function PropertySkeletonBody({ address }: { address: string }) {
 }
 
 function PropertyBody({ address }: { address: string }) {
+  const router = useRouter();
+  const [query, setQuery] = useState(address);
   const [sheet, setSheet] = useState<SheetState>(() =>
     address ? 'pending' : 'idle'
   );
+
+  const handleLookup = (e: FormEvent) => {
+    e.preventDefault();
+    const trimmed = query.trim();
+    if (!trimmed) return;
+    router.push(`/property?address=${encodeURIComponent(trimmed)}`);
+  };
 
   useEffect(() => {
     if (!address) return;
@@ -168,6 +177,19 @@ function PropertyBody({ address }: { address: string }) {
     <div className={styles.page}>
       <div className={styles.container}>
         <div className={styles.docTitle}>Official Property Data</div>
+        <form onSubmit={handleLookup} className={styles.lookupForm}>
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Enter Texas property address (e.g. 1100 Congress Ave, Austin, TX)..."
+            className={styles.lookupInput}
+            aria-label="Property address"
+          />
+          <button type="submit" className={styles.lookupBtn} disabled={!query.trim()}>
+            Lookup CAD
+          </button>
+        </form>
         <header className={styles.addressHeader}>{address || EMPTY}</header>
 
         {display?.status === 'error' && display.reason ? (

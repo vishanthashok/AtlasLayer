@@ -1,0 +1,431 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  background: var(--bp-black);
+  color: var(--bp-light-3);
+  overflow: hidden;
+}
+
+/* 1. Topmost Classification Strip (matching Palantir Maven screenshot) */
+.classificationBar {
+  height: 18px;
+  flex-shrink: 0;
+  background: var(--bp-gray-1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-code);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--bp-light-2);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+/* 2. Top Application Tab Bar */
+.tabStrip {
+  height: 34px;
+  flex-shrink: 0;
+  background: var(--bp-dark-2);
+  border-bottom: 1px solid var(--bp-border);
+  display: flex;
+  align-items: stretch;
+  padding-right: 10px;
+  gap: 0;
+}
+
+.brandCell {
+  width: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-right: 1px solid var(--bp-border-subtle);
+  background: var(--bp-dark-1);
+}
+
+.searchTrigger {
+  width: 196px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  background: rgba(17, 20, 24, 0.65);
+  border: none;
+  border-right: 1px solid var(--bp-border);
+  color: var(--bp-gray-4);
+  font-size: 11px;
+  text-align: left;
+}
+
+.searchTrigger:hover {
+  background: var(--bp-dark-3);
+  color: var(--bp-light-2);
+}
+
+.searchText {
+  flex: 1;
+}
+
+.kbdBadge {
+  font-family: var(--font-code);
+  font-size: 9px;
+  color: var(--bp-gray-4);
+  background: var(--bp-dark-4);
+  border: 1px solid var(--bp-border);
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+.moduleTabs {
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.moduleTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.moduleTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--bp-gray-5);
+  border-right: 1px solid var(--bp-border-subtle);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: background 120ms, color 120ms, border-color 120ms;
+}
+
+.moduleTab:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--bp-light-3);
+}
+
+.moduleTabActive {
+  background: linear-gradient(180deg, rgba(45, 114, 210, 0.28) 0%, rgba(24, 74, 144, 0.34) 100%);
+  color: var(--bp-light-3);
+  border-bottom-color: var(--bp-blue-4);
+}
+
+.tabRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.clockPill {
+  font-family: var(--font-code);
+  font-size: 10px;
+  color: var(--bp-gray-5);
+  letter-spacing: 0.04em;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-code);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 2px;
+  border: 1px solid var(--bp-border);
+  background: var(--bp-dark-3);
+  color: var(--bp-light-1);
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.dotLive {
+  background: var(--bp-green-4);
+  box-shadow: 0 0 6px rgba(50, 164, 103, 0.65);
+}
+
+.dotDemo {
+  background: var(--bp-orange-4);
+  box-shadow: 0 0 6px rgba(236, 154, 60, 0.55);
+}
+
+.dotOffline {
+  background: var(--bp-red-3);
+}
+
+/* 3. Secondary Menu / Scenario Toolbar */
+.menuBar {
+  height: 30px;
+  flex-shrink: 0;
+  background: var(--bp-dark-1);
+  border-bottom: 1px solid var(--bp-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 0 52px;
+  gap: 12px;
+}
+
+.menuLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.menuAction {
+  font-size: 11px;
+  color: var(--bp-gray-5);
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+
+.menuAction:hover {
+  background: var(--bp-dark-4);
+  color: var(--bp-light-3);
+}
+
+.savedIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  color: var(--bp-green-5);
+  padding-left: 4px;
+}
+
+.menuCenter {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.scenarioTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--bp-light-2);
+  white-space: nowrap;
+}
+
+.menuRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.clearancePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-code);
+  font-size: 10px;
+  color: var(--bp-light-1);
+  background: var(--bp-dark-4);
+  border: 1px solid var(--bp-border);
+  border-radius: 2px;
+  padding: 2px 7px;
+}
+
+/* 4. Main Workspace Body with Left Tactical Icon Rail */
+.bodyRow {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.iconRail {
+  width: 42px;
+  flex-shrink: 0;
+  background: var(--bp-dark-1);
+  border-right: 1px solid var(--bp-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+  gap: 4px;
+  z-index: 20;
+}
+
+.railGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.railDivider {
+  width: 22px;
+  height: 1px;
+  background: var(--bp-border);
+  margin: 5px 0;
+}
+
+.railBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--bp-gray-4);
+  position: relative;
+}
+
+.railBtn:hover {
+  background: var(--bp-dark-4);
+  color: var(--bp-light-3);
+}
+
+.railBtnActive {
+  background: rgba(45, 114, 210, 0.22);
+  border-color: var(--bp-blue-4);
+  color: var(--bp-blue-5);
+  box-shadow: inset 0 0 8px rgba(76, 144, 240, 0.22);
+}
+
+.railSpacer {
+  flex: 1;
+}
+
+.workspaceColumn {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mainContent {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Quick-Switch Search Modal */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 14, 18, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 9998;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 72px;
+}
+
+.modalCard {
+  width: min(540px, 92vw);
+  background: var(--bp-dark-2);
+  border: 1px solid var(--bp-border-blue);
+  border-radius: 4px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.modalSearchRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--bp-border);
+}
+
+.modalInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--bp-light-3);
+  font-family: var(--font-code);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.modalList {
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.modalItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 3px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--bp-light-1);
+  text-align: left;
+  width: 100%;
+}
+
+.modalItem:hover {
+  background: rgba(45, 114, 210, 0.16);
+  border-color: rgba(76, 144, 240, 0.35);
+  color: var(--bp-light-3);
+}
+
+.modalItemSub {
+  font-size: 11px;
+  color: var(--bp-gray-4);
+  margin-left: auto;
+  font-family: var(--font-code);
+}
+
+@media (max-width: 900px) {
+  .searchTrigger {
+    width: auto;
+  }
+  .searchText,
+  .kbdBadge,
+  .menuLeft,
+  .clockPill {
+    display: none;
+  }
+  .menuBar {
+    padding-left: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .iconRail {
+    display: none;
+  }
+  .brandCell {
+    width: 34px;
+  }
+}

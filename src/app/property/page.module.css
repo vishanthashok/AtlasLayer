@@ -1,162 +1,229 @@
 .page {
   min-height: 100vh;
-  background: #0b0f15;
-  color: #c8d6e8;
-  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bp-black);
+  color: var(--bp-light-2);
+  font-family: var(--font-sans);
   padding: 28px 22px 56px;
+  background-image:
+    linear-gradient(to right, rgba(143, 153, 168, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(143, 153, 168, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 .container {
-  max-width: 720px;
+  max-width: 740px;
   margin: 0 auto;
+  background: var(--bp-dark-2);
+  border: 1px solid var(--bp-border-strong);
+  border-top: 2px solid var(--bp-blue-4);
+  border-radius: 4px;
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
 }
 
 .docTitle {
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
+  font-family: var(--font-code);
+  font-size: 10px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   font-weight: 700;
-  color: #4a9eff;
+  color: var(--bp-blue-4);
   margin-bottom: 10px;
 }
 
-.addressHeader {
-  font-size: 1rem;
+.lookupForm {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.lookupInput {
+  flex: 1;
+  min-width: 0;
+  background: var(--bp-dark-3);
+  border: 1px solid var(--bp-border);
+  border-radius: 3px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  color: var(--bp-light-3);
+  font-family: var(--font-sans);
+  outline: none;
+}
+
+.lookupInput:focus {
+  border-color: var(--bp-blue-4);
+}
+
+.lookupInput::placeholder {
+  color: var(--bp-gray-3);
+}
+
+.lookupBtn {
+  padding: 7px 14px;
+  background: var(--bp-blue-3);
+  border: 1px solid var(--bp-blue-4);
+  border-radius: 3px;
+  color: #fff;
+  font-family: var(--font-code);
+  font-size: 10.5px;
   font-weight: 600;
-  color: #f1f5f9;
-  margin: 0 0 28px;
-  line-height: 1.45;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.lookupBtn:hover:not(:disabled) {
+  background: var(--bp-blue-4);
+}
+
+.lookupBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.addressHeader {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--bp-light-3);
+  margin: 0 0 22px;
+  line-height: 1.4;
   word-break: break-word;
 }
 
 .errorBanner {
-  font-size: 0.85rem;
+  font-size: 12px;
   line-height: 1.45;
-  color: #fecaca;
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  border-radius: 8px;
-  padding: 12px 14px;
-  margin: -12px 0 22px;
+  color: var(--bp-red-5);
+  background: rgba(205, 66, 70, 0.14);
+  border: 1px solid var(--bp-red-3);
+  border-radius: 3px;
+  padding: 10px 12px;
+  margin: -10px 0 18px;
 }
 
 .hero {
-  padding-bottom: 22px;
-  margin-bottom: 22px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--bp-border);
 }
 
 .heroOwner {
-  font-size: clamp(1.35rem, 4vw, 1.95rem);
-  font-weight: 700;
-  color: #fff;
+  font-size: clamp(1.25rem, 3.5vw, 1.75rem);
+  font-weight: 600;
+  color: var(--bp-light-3);
   letter-spacing: -0.02em;
   line-height: 1.25;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   min-height: 1.35em;
 }
 
 .heroValue {
-  font-size: clamp(1.55rem, 4.5vw, 2.15rem);
+  font-family: var(--font-code);
+  font-size: clamp(1.4rem, 4vw, 1.95rem);
   font-weight: 700;
-  color: #22d3a5;
-  letter-spacing: -0.03em;
+  color: var(--bp-turquoise-4);
+  letter-spacing: -0.02em;
   line-height: 1.15;
   min-height: 1.25em;
 }
 
 .mid {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .midGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 18px 20px;
+  gap: 12px;
 }
 
 .midCell {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
+  background: var(--bp-dark-3);
+  border: 1px solid var(--bp-border);
+  border-radius: 3px;
+  padding: 10px 12px;
 }
 
 .midLabel {
-  font-size: 0.58rem;
-  letter-spacing: 0.16em;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #5a6478;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: var(--bp-gray-4);
+  font-family: var(--font-code);
 }
 
 .midValue {
-  font-size: 0.92rem;
-  color: #e2e8f0;
+  color: var(--bp-light-3);
   font-weight: 500;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.82rem;
+  font-family: var(--font-code);
+  font-size: 12px;
 }
 
 .sourcePill {
   display: inline-flex;
   align-self: flex-start;
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
+  font-family: var(--font-code);
+  font-size: 10px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-weight: 700;
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(74, 158, 255, 0.28);
-  color: #94a3b8;
-  background: rgba(74, 158, 255, 0.06);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 2px;
+  border: 1px solid var(--bp-border-blue);
+  color: var(--bp-blue-5);
+  background: rgba(45, 114, 210, 0.14);
 }
 
 .bottom {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .bottomLabel {
-  font-size: 0.58rem;
-  letter-spacing: 0.16em;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #5a6478;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: var(--bp-gray-4);
+  font-family: var(--font-code);
 }
 
 .legalBlock {
   margin: 0;
-  padding: 14px 14px;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 6px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.72rem;
+  padding: 12px;
+  background: var(--bp-dark-1);
+  border: 1px solid var(--bp-border);
+  border-radius: 3px;
+  font-family: var(--font-code);
+  font-size: 11px;
   line-height: 1.55;
-  color: #94a3b8;
+  color: var(--bp-light-1);
   white-space: pre-wrap;
   word-break: break-word;
   min-height: 4.5rem;
 }
 
 .cadLink {
-  margin-top: 6px;
+  margin-top: 8px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.82rem;
-  color: #4a9eff;
+  font-family: var(--font-code);
+  font-size: 11.5px;
+  color: var(--bp-blue-4);
   text-decoration: none;
   font-weight: 600;
 }
 
 .cadLink:hover {
-  color: #7ab8ff;
+  color: var(--bp-blue-5);
 }
 
 .empty {
-  color: #3d5068;
+  color: var(--bp-gray-3);
 }
 
 .suspenseShell {

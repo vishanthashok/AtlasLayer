@@ -1,105 +1,39 @@
 .workspace {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
-  width: 100vw;
-  background: #080c10;
-  font-family: 'Inter', sans-serif;
+  flex: 1;
+  min-height: 0;
+  background: var(--bp-black);
   overflow: hidden;
 }
 
-/* ── Header ── */
-
-.header {
-  height: 48px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  padding: 0 20px;
-  background: #0b0f15;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-  gap: 16px;
-  justify-content: space-between;
-}
-
-.backLink {
-  display: flex;
+.modelSelector {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #5a6478;
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition: color 0.2s;
-  text-decoration: none;
-  flex-shrink: 0;
-}
-
-.backLink:hover { color: #94a3b8; }
-
-.titleBlock {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.titleLabel {
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  color: #3d4d63;
-  text-transform: uppercase;
-}
-
-.title {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #c8d6e8;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.statusDot {
-  width: 8px;
-  height: 8px;
-  background-color: #22d3a5;
-  border-radius: 50%;
-  box-shadow: 0 0 10px rgba(34, 211, 165, 0.5);
-  flex-shrink: 0;
-}
-
-.modelSelector {
-  margin-left: auto;
-  margin-right: 15px;
 }
 
 .modelSelect {
-  background: rgba(10, 24, 40, 0.8);
-  border: 1px solid rgba(74, 158, 255, 0.3);
-  color: #4a9eff;
-  padding: 6px 12px;
-  border-radius: 4px;
-  font-size: 0.8rem;
-  font-family: inherit;
+  background: var(--bp-dark-3);
+  border: 1px solid var(--bp-border);
+  color: var(--bp-light-2);
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: 10.5px;
+  font-family: var(--font-code);
   outline: none;
   cursor: pointer;
-  transition: all 0.2s;
-  max-width: 260px;
+  max-width: 210px;
 }
 
-.modelSelect:hover {
-  border-color: #4a9eff;
-  background: rgba(74, 158, 255, 0.1);
+.modelSelect:hover,
+.modelSelect:focus {
+  border-color: var(--bp-blue-4);
 }
-
-/* ── Mobile tab bar (hidden on desktop) ── */
 
 .mobileTabs {
   display: none;
 }
-
-/* ── Content ── */
 
 .content {
   display: flex;
@@ -109,102 +43,65 @@
 }
 
 .mapContainer {
-  flex: 0 0 68%;
+  flex: 1;
+  min-width: 0;
   position: relative;
-  border-right: 1px solid rgba(255,255,255,0.05);
+  border-right: 1px solid var(--bp-border);
   overflow: hidden;
 }
 
 .panelContainer {
-  flex: 0 0 32%;
-  background: #0b0f15;
+  width: 390px;
+  flex-shrink: 0;
+  background: var(--bp-dark-2);
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #1e2a3a transparent;
 }
 
 .mobileHidden {
-  /* overridden at mobile breakpoint */
+  /* overridden on mobile */
 }
 
-/* ── Tablet (≤ 1024px) ── */
+@media (min-width: 769px) {
+  .desktopHidden {
+    display: none;
+  }
+}
 
 @media (max-width: 1024px) {
-  .modelSelect {
-    max-width: 180px;
-    font-size: 0.72rem;
-    padding: 5px 8px;
-  }
-
-  .titleLabel {
-    display: none;
-  }
-
-  .mapContainer {
-    flex: 0 0 60%;
-  }
-
   .panelContainer {
-    flex: 0 0 40%;
+    width: 340px;
   }
 }
 
-/* ── Mobile (≤ 768px) ── */
-
 @media (max-width: 768px) {
-  .header {
-    height: 44px;
-    padding: 0 12px;
-    gap: 10px;
-  }
-
-  .titleLabel {
-    display: none;
-  }
-
-  .modelSelector {
-    margin-right: 6px;
-  }
-
-  .modelSelect {
-    max-width: 140px;
-    font-size: 0.68rem;
-    padding: 4px 6px;
-  }
-
-  /* Show tab bar */
   .mobileTabs {
     display: flex;
     flex-shrink: 0;
-    background: #0b0f15;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: var(--bp-dark-2);
+    border-bottom: 1px solid var(--bp-border);
   }
 
   .mobileTab {
     flex: 1;
-    padding: 10px 0;
+    padding: 8px 0;
     background: transparent;
     border: none;
-    color: #5a6478;
-    font-size: 0.78rem;
-    font-family: inherit;
-    font-weight: 500;
-    letter-spacing: 0.06em;
+    color: var(--bp-gray-4);
+    font-size: 11px;
+    font-family: var(--font-code);
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    cursor: pointer;
     border-bottom: 2px solid transparent;
-    transition: color 150ms, border-color 150ms;
   }
 
   .mobileTabActive {
-    color: #38bdf8;
-    border-bottom-color: #38bdf8;
+    color: var(--bp-blue-5);
+    border-bottom-color: var(--bp-blue-4);
   }
 
-  /* Full-height panes, toggled by JS */
   .content {
     flex-direction: column;
-    overflow: hidden;
   }
 
   .mapContainer,

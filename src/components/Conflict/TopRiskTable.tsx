@@ -59,9 +59,7 @@ export function TopRiskTable({ countries, onSelect, selectedIso }: Props) {
   return (
     <div
       style={{
-        background: 'rgba(11, 15, 21, 0.6)',
-        border: '1px solid rgba(255,255,255,0.05)',
-        borderRadius: 8,
+        background: 'var(--bp-dark-2)',
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
@@ -70,8 +68,9 @@ export function TopRiskTable({ countries, onSelect, selectedIso }: Props) {
     >
       <div
         style={{
-          padding: '10px 14px',
-          borderBottom: '1px solid rgba(255,255,255,0.06)',
+          padding: '7px 12px',
+          borderBottom: '1px solid var(--bp-border)',
+          background: 'var(--bp-dark-1)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -80,19 +79,22 @@ export function TopRiskTable({ countries, onSelect, selectedIso }: Props) {
         <h3
           style={{
             margin: 0,
-            fontSize: '0.7rem',
-            letterSpacing: '0.16em',
+            fontSize: '10px',
+            fontFamily: 'var(--font-code)',
+            letterSpacing: '0.12em',
             textTransform: 'uppercase',
-            color: '#94a3b8',
+            color: 'var(--bp-blue-4)',
           }}
         >
-          Top Risk Countries
+          Top Risk Territories
         </h3>
-        <span style={{ fontSize: '0.7rem', color: '#5a6478' }}>{countries.length} total</span>
+        <span style={{ fontSize: '10px', fontFamily: 'var(--font-code)', color: 'var(--bp-gray-4)' }}>
+          {countries.length} TOTAL
+        </span>
       </div>
       <div style={{ flex: 1, overflow: 'auto' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' }}>
-          <thead style={{ position: 'sticky', top: 0, background: 'rgba(13,17,23,0.95)' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11.5px' }}>
+          <thead style={{ position: 'sticky', top: 0, background: 'var(--bp-dark-3)' }}>
             <tr>
               {([
                 { key: 'name' as const, label: 'Country' },
@@ -104,15 +106,17 @@ export function TopRiskTable({ countries, onSelect, selectedIso }: Props) {
                   key={col.key}
                   onClick={() => toggle(col.key)}
                   style={{
-                    padding: '8px 12px',
+                    padding: '6px 10px',
                     textAlign: col.key === 'composite_score' ? 'right' : 'left',
                     fontWeight: 600,
-                    fontSize: '0.65rem',
-                    letterSpacing: '0.12em',
+                    fontSize: '9.5px',
+                    fontFamily: 'var(--font-code)',
+                    letterSpacing: '0.1em',
                     textTransform: 'uppercase',
-                    color: '#5a6478',
+                    color: 'var(--bp-gray-4)',
                     cursor: 'pointer',
                     userSelect: 'none',
+                    borderBottom: '1px solid var(--bp-border)',
                   }}
                 >
                   {col.label}
@@ -130,18 +134,18 @@ export function TopRiskTable({ countries, onSelect, selectedIso }: Props) {
                   onClick={() => onSelect(c)}
                   style={{
                     cursor: 'pointer',
-                    background: selected ? 'rgba(0,212,212,0.08)' : 'transparent',
-                    borderTop: '1px solid rgba(255,255,255,0.04)',
+                    background: selected ? 'rgba(45, 114, 210, 0.22)' : 'transparent',
+                    borderTop: '1px solid var(--bp-border-subtle)',
                   }}
                 >
-                  <td style={{ padding: '8px 12px' }}>
+                  <td style={{ padding: '6px 10px' }}>
                     <span
                       style={{
                         display: 'inline-block',
-                        width: 24,
-                        color: '#5a6478',
-                        fontFamily: 'JetBrains Mono, ui-monospace, monospace',
-                        fontSize: '0.7rem',
+                        width: 22,
+                        color: 'var(--bp-gray-4)',
+                        fontFamily: 'var(--font-code)',
+                        fontSize: '10px',
                       }}
                     >
                       {idx + 1}
@@ -150,58 +154,62 @@ export function TopRiskTable({ countries, onSelect, selectedIso }: Props) {
                       <img
                         src={`https://flagcdn.com/w20/${c.iso_a2.toLowerCase()}.png`}
                         alt=""
-                        width={20}
-                        height={14}
-                        style={{ verticalAlign: 'middle', marginRight: 8, borderRadius: 2 }}
+                        width={18}
+                        height={12}
+                        style={{ verticalAlign: 'middle', marginRight: 7, borderRadius: 1 }}
                       />
                     ) : null}
-                    <span style={{ color: '#e6edf3', fontWeight: 500 }}>{c.name}</span>
+                    <span style={{ color: 'var(--bp-light-3)', fontWeight: 500 }}>{c.name}</span>
                   </td>
-                  <td style={{ padding: '8px 12px', color: '#94a3b8' }}>{c.region ?? '—'}</td>
-                  <td style={{ padding: '8px 12px', textAlign: 'right' }}>
+                  <td style={{ padding: '6px 10px', color: 'var(--bp-gray-4)', fontSize: '11px' }}>
+                    {c.region ?? '—'}
+                  </td>
+                  <td style={{ padding: '6px 10px', textAlign: 'right' }}>
                     <span
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
-                        gap: 8,
+                        gap: 6,
                         justifyContent: 'flex-end',
                       }}
                     >
                       <span
                         aria-hidden
                         style={{
-                          width: 8,
-                          height: 8,
+                          width: 7,
+                          height: 7,
                           borderRadius: '50%',
                           background: scoreToColor(c.composite_score),
                         }}
                       />
                       <span
                         style={{
-                          color: '#e6edf3',
-                          fontFamily: 'JetBrains Mono, ui-monospace, monospace',
+                          color: 'var(--bp-light-2)',
+                          fontFamily: 'var(--font-code)',
+                          fontSize: '11px',
                         }}
                       >
                         {(c.composite_score * 100).toFixed(0)}
                       </span>
                     </span>
                   </td>
-                  <td style={{ padding: '8px 12px' }}>
+                  <td style={{ padding: '6px 10px' }}>
                     {c.state_dept_level != null ? (
                       <span
                         style={{
-                          padding: '2px 8px',
-                          borderRadius: 999,
-                          fontSize: '0.65rem',
+                          padding: '1px 6px',
+                          borderRadius: 2,
+                          fontFamily: 'var(--font-code)',
+                          fontSize: '9.5px',
                           fontWeight: 700,
-                          color: LEVEL_COLOR_VAR[c.state_dept_level] ?? '#94a3b8',
-                          border: `1px solid ${LEVEL_COLOR_VAR[c.state_dept_level] ?? '#94a3b8'}`,
+                          color: LEVEL_COLOR_VAR[c.state_dept_level] ?? 'var(--bp-gray-4)',
+                          border: `1px solid ${LEVEL_COLOR_VAR[c.state_dept_level] ?? 'var(--bp-gray-4)'}`,
                         }}
                       >
                         L{c.state_dept_level}
                       </span>
                     ) : (
-                      <span style={{ color: '#5a6478' }}>—</span>
+                      <span style={{ color: 'var(--bp-gray-3)' }}>—</span>
                     )}
                   </td>
                 </tr>
@@ -209,32 +217,20 @@ export function TopRiskTable({ countries, onSelect, selectedIso }: Props) {
             })}
             {rows.length === 0 && (
               <tr>
-                <td colSpan={4} style={{ padding: 24, color: '#5a6478', textAlign: 'center', fontSize: '0.85rem', lineHeight: 1.5 }}>
-                  {heatmapApiError === 'conflict_schema_missing' ? (
+                <td
+                  colSpan={4}
+                  style={{
+                    padding: 20,
+                    color: 'var(--bp-gray-4)',
+                    textAlign: 'center',
+                    fontSize: '11.5px',
+                    lineHeight: 1.5,
+                  }}
+                >
+                  {heatmapApiError ? (
                     <>
-                      <div style={{ color: '#fc8d59', fontWeight: 600, marginBottom: 8 }}>
-                        ConflictLens tables are missing in this Supabase project
-                      </div>
-                      <div>{heatmapApiHint}</div>
-                    </>
-                  ) : heatmapApiError === 'conflict_no_country_rows' ? (
-                    <>
-                      <div style={{ color: '#fc8d59', fontWeight: 600, marginBottom: 8 }}>
-                        Country list not seeded yet
-                      </div>
-                      <div>{heatmapApiHint}</div>
-                    </>
-                  ) : heatmapApiError === 'supabase_unconfigured' ? (
-                    <>
-                      <div style={{ color: '#fc8d59', fontWeight: 600, marginBottom: 8 }}>
-                        Supabase is not configured for ConflictLens reads
-                      </div>
-                      <div>{heatmapApiHint}</div>
-                    </>
-                  ) : heatmapApiError === 'heatmap_query_failed' ? (
-                    <>
-                      <div style={{ color: '#fc8d59', fontWeight: 600, marginBottom: 8 }}>
-                        Could not load countries from Supabase
+                      <div style={{ color: 'var(--bp-orange-4)', fontWeight: 600, marginBottom: 6 }}>
+                        {heatmapApiError}
                       </div>
                       <div>{heatmapApiHint}</div>
                     </>

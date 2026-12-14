@@ -1,50 +1,56 @@
 .bar {
   display: flex;
   align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
+  gap: 10px;
+  flex-wrap: nowrap;
 }
 
 .field {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .fieldLabel {
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  color: #2a3a4e;
+  font-family: var(--font-code);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--bp-gray-4);
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .select {
-  background: rgba(255,255,255,0.02);
-  border: 1px solid rgba(0, 212, 255, 0.1);
-  color: #5a6a7e;
-  border-radius: 0;
-  padding: 3px 8px;
-  font-size: 0.65rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  background: var(--bp-dark-3);
+  border: 1px solid var(--bp-border);
+  color: var(--bp-light-2);
+  border-radius: 2px;
+  padding: 2px 7px;
+  font-size: 10.5px;
+  font-family: var(--font-code);
   outline: none;
   cursor: pointer;
-  transition: border-color 150ms;
 }
 
-.select:focus { border-color: rgba(0, 212, 255, 0.3); }
-.select option { background: #060914; }
+.select:focus {
+  border-color: var(--bp-blue-4);
+}
+
+.select option {
+  background: var(--bp-dark-2);
+  color: var(--bp-light-2);
+}
 
 .slider {
-  width: 80px;
-  accent-color: #00d4ff;
+  width: 72px;
+  accent-color: var(--bp-blue-4);
   cursor: pointer;
 }
 
 .sliderVal {
-  font-size: 0.65rem;
-  color: #5a6a7e;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  width: 24px;
+  font-size: 10px;
+  color: var(--bp-light-1);
+  font-family: var(--font-code);
+  width: 22px;
   text-align: right;
 }
