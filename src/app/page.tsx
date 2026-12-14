@@ -54,12 +54,6 @@ export default function LandingPage() {
       scenarioName="AtlasLayer // Operations Launchpad"
       status="live"
       statusLabel="SYSTEM NOMINAL"
-      timelineTracks={[
-        { id: 'sat', label: 'Satellite & Advisories', count: '1.5k', color: 'blue' },
-        { id: 'parcels', label: 'Parcel Ontology Sync', count: '501', color: 'turquoise' },
-        { id: 'signals', label: 'Conflict Signals', count: '27', color: 'orange' },
-      ]}
-      timelineWindowLabel="GLOBAL MULTI-LAYER TELEMETRY"
     >
       <div className={styles.canvas}>
         <div className={styles.inner}>

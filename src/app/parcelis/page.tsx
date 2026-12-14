@@ -14,7 +14,7 @@ import type { AIAnalysisResult } from '../../models/types';
 const ParcelisMap = dynamic(() => import('../../components/Parcelis/ParcelisMap'), { ssr: false });
 
 export default function ParcelisPage() {
-  const { selectedLand, recommendationList, setRecommendationList, aiModel, setAiModel } = useStore();
+  const { selectedLand, setRecommendationList, aiModel, setAiModel } = useStore();
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState<AIAnalysisResult | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -95,12 +95,6 @@ export default function ParcelisPage() {
       statusLabel={isAnalyzing ? 'ANALYZING' : 'ONTOLOGY READY'}
       toolbarRight={toolbarRight}
       railTools={railTools}
-      timelineTracks={[
-        { id: 'cad', label: 'CAD & Tax Registry', count: selectedLand ? '1' : '0', color: 'blue' },
-        { id: 'models', label: 'Matched House Models', count: String(recommendationList.length), color: 'turquoise' },
-        { id: 'hazards', label: 'FEMA / USGS Layers', count: '4', color: 'orange' },
-      ]}
-      timelineWindowLabel="PARCEL ONTOLOGY & HAZARD TELEMETRY"
     >
       <div className={styles.workspace}>
         <div className={styles.mobileTabs}>

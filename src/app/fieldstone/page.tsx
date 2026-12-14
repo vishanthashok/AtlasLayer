@@ -158,12 +158,6 @@ export default function FieldstonePage() {
       toolbarRight={toolbarRight}
       railTools={railTools}
       onSearchClick={() => setPaletteOpen(true)}
-      timelineTracks={[
-        { id: 'modis', label: 'NASA MODIS / NDVI', count: '6', color: 'blue' },
-        { id: 'soil', label: 'SoilGrids & Climate', count: polygonData ? '1 AOI' : '0 AOI', color: 'turquoise' },
-        { id: 'sim', label: 'Scenario Mode', count: analysisMode.toUpperCase(), color: 'orange' },
-      ]}
-      timelineWindowLabel="AGRICULTURAL CLIMATE & NDVI TIMELINE"
     >
       <div className={styles.workspace}>
         <CommandPalette
