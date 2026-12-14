@@ -1,137 +1,76 @@
 .workspace {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
-  width: 100vw;
-  background-color: var(--background);
+  flex: 1;
+  min-height: 0;
+  background-color: var(--bp-black);
   overflow: hidden;
 }
 
-/* ── Header ── */
-
-.header {
-  height: 60px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 24px;
-  background-color: var(--surface-color);
-  border-bottom: 1px solid var(--border-color);
-  gap: 12px;
-}
-
-.backLink {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #8b949e;
-  font-size: 0.9rem;
-  transition: color 0.2s;
-  flex-shrink: 0;
-  text-decoration: none;
-}
-
-.backLink:hover { color: var(--foreground); }
-
-.titleBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-left: 16px;
-  margin-right: auto;
-  flex-shrink: 0;
-}
-
-.titleBrand {
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  color: var(--foreground);
-  opacity: 0.45;
-  text-transform: uppercase;
-}
-
-.title {
-  font-weight: 700;
-  color: var(--product-fieldstone-accent, var(--warning-color));
-  letter-spacing: 0.06em;
-  font-size: 1rem;
-}
-
-/* Layer controls: scrollable strip */
 .layerControls {
   display: flex;
-  gap: 8px;
-  background-color: var(--background);
-  padding: 4px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
+  gap: 3px;
+  background-color: var(--bp-dark-2);
+  padding: 2px;
+  border-radius: 3px;
+  border: 1px solid var(--bp-border);
   overflow-x: auto;
   scrollbar-width: none;
-  -ms-overflow-style: none;
-  flex-shrink: 1;
   min-width: 0;
 }
 
-.layerControls::-webkit-scrollbar { display: none; }
+.layerControls::-webkit-scrollbar {
+  display: none;
+}
 
 .layerBtn {
   background: transparent;
-  border: none;
-  color: #8b949e;
-  padding: 6px 12px;
-  border-radius: 4px;
-  font-size: 0.875rem;
+  border: 1px solid transparent;
+  color: var(--bp-gray-4);
+  padding: 2px 9px;
+  border-radius: 2px;
+  font-family: var(--font-code);
+  font-size: 10px;
   font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   white-space: nowrap;
-  transition: all var(--transition-fast);
   flex-shrink: 0;
 }
 
 .layerBtn:hover {
-  color: var(--foreground);
-  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--bp-light-3);
+  background-color: var(--bp-dark-4);
 }
 
 .layerBtn.active {
-  background-color: var(--surface-color);
-  color: var(--warning-color);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border-color);
+  background-color: rgba(45, 114, 210, 0.25);
+  color: var(--bp-blue-5);
+  border-color: var(--bp-blue-4);
 }
 
-/* ⌘K button */
 .cmdBtn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: transparent;
-  border: 1px solid rgba(0, 229, 255, 0.2);
-  color: #8b949e;
-  padding: 6px 12px;
+  gap: 5px;
+  background: var(--bp-dark-4);
+  border: 1px solid var(--bp-border);
+  color: var(--bp-light-1);
+  padding: 2px 8px;
   border-radius: 2px;
-  font-size: 0.78rem;
-  font-family: 'JetBrains Mono', monospace;
-  cursor: pointer;
-  margin-left: 16px;
+  font-size: 10px;
+  font-family: var(--font-code);
   flex-shrink: 0;
-  transition: all 0.2s;
 }
 
 .cmdBtn:hover {
-  color: var(--primary-color);
-  border-color: var(--primary-color);
-  background: rgba(0, 229, 255, 0.05);
+  color: var(--bp-blue-5);
+  border-color: var(--bp-blue-4);
 }
-
-/* ── Mobile tab bar ── */
 
 .mobileTabs {
   display: none;
 }
-
-/* ── Content ── */
 
 .content {
   display: flex;
@@ -141,15 +80,17 @@
 }
 
 .mapContainer {
-  flex: 0 0 70%;
+  flex: 1;
+  min-width: 0;
   position: relative;
-  border-right: 1px solid var(--border-color);
+  border-right: 1px solid var(--bp-border);
   overflow: hidden;
 }
 
 .panelContainer {
-  flex: 0 0 30%;
-  background-color: var(--surface-color);
+  width: 390px;
+  flex-shrink: 0;
+  background-color: var(--bp-dark-2);
   overflow-y: auto;
   position: relative;
 }
@@ -161,94 +102,51 @@
   height: 100%;
   width: 100%;
   background-color: var(--map-bg);
-  color: var(--foreground);
-  font-size: 1.2rem;
-  font-weight: 500;
+  color: var(--bp-gray-4);
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.1em;
 }
 
 .mobileHidden {
   /* overridden at mobile */
 }
 
-/* ── Tablet (≤ 1024px) ── */
-
 @media (max-width: 1024px) {
-  .header {
-    padding: 0 16px;
-    gap: 8px;
+  .panelContainer {
+    width: 340px;
   }
-
-  .titleBrand { display: none; }
-
-  .layerBtn {
-    font-size: 0.78rem;
-    padding: 5px 10px;
-  }
-
-  .cmdBtn span { display: none; }
-  .cmdBtn { padding: 6px 8px; margin-left: 8px; }
-
-  .mapContainer { flex: 0 0 60%; }
-  .panelContainer { flex: 0 0 40%; }
 }
 
-/* ── Mobile (≤ 768px) ── */
-
 @media (max-width: 768px) {
-  .header {
-    height: 50px;
-    padding: 0 12px;
-  }
-
-  .titleBlock { margin-left: 8px; }
-  .title { font-size: 0.88rem; }
-  .titleBrand { display: none; }
-
-  /* Layer buttons scroll horizontally in header — shrink further */
-  .layerControls {
-    padding: 3px;
-    gap: 4px;
-  }
-
-  .layerBtn {
-    font-size: 0.72rem;
-    padding: 4px 8px;
-  }
-
-  .cmdBtn { display: none; }
-
-  /* Show tab bar */
   .mobileTabs {
     display: flex;
     flex-shrink: 0;
-    background: var(--surface-color);
-    border-bottom: 1px solid var(--border-color);
+    background: var(--bp-dark-2);
+    border-bottom: 1px solid var(--bp-border);
   }
 
   .mobileTab {
     flex: 1;
-    padding: 10px 0;
+    padding: 8px 0;
     background: transparent;
     border: none;
-    color: #5a6478;
-    font-size: 0.78rem;
-    font-family: inherit;
-    font-weight: 500;
-    letter-spacing: 0.06em;
+    color: var(--bp-gray-4);
+    font-size: 11px;
+    font-family: var(--font-code);
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    cursor: pointer;
     border-bottom: 2px solid transparent;
-    transition: color 150ms, border-color 150ms;
   }
 
   .mobileTabActive {
-    color: var(--product-fieldstone-accent);
-    border-bottom-color: var(--product-fieldstone-accent);
+    color: var(--bp-turquoise-4);
+    border-bottom-color: var(--bp-turquoise-4);
   }
 
   .content {
     flex-direction: column;
-    overflow: hidden;
   }
 
   .mapContainer,

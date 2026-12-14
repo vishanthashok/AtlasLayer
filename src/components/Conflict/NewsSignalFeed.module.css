@@ -2,15 +2,14 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: rgba(8, 11, 20, 0.8);
-  border: 1px solid rgba(0, 212, 255, 0.08);
+  background: var(--bp-dark-2);
   overflow: hidden;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 .header {
-  padding: 8px 12px;
-  border-bottom: 1px solid rgba(0, 212, 255, 0.08);
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--bp-border);
+  background: var(--bp-dark-1);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -24,41 +23,46 @@
 }
 
 .title {
-  font-size: 0.6rem;
-  letter-spacing: 0.18em;
-  color: #00d4ff;
+  font-family: var(--font-code);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--bp-blue-4);
 }
 
 .countryPill {
-  font-size: 0.58rem;
+  font-family: var(--font-code);
+  font-size: 9.5px;
   padding: 1px 6px;
-  border: 1px solid rgba(0, 212, 255, 0.25);
-  color: rgba(0, 212, 255, 0.6);
+  border-radius: 2px;
+  border: 1px solid var(--bp-border-blue);
+  color: var(--bp-blue-5);
 }
 
 .count {
-  font-size: 0.6rem;
-  color: #2a3a4e;
+  font-family: var(--font-code);
+  font-size: 10px;
+  color: var(--bp-gray-4);
 }
-
-/* Filter bar */
 
 .filterBar {
   padding: 6px 10px;
-  border-bottom: 1px solid rgba(255,255,255,0.03);
+  border-bottom: 1px solid var(--bp-border-subtle);
   display: flex;
-  flex-direction: column;
-  gap: 5px;
+  align-items: center;
+  gap: 8px;
   flex-shrink: 0;
 }
 
 .filterInput {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 6px;
-  background: rgba(255,255,255,0.02);
-  border: 1px solid rgba(255,255,255,0.05);
-  padding: 4px 8px;
+  background: var(--bp-dark-3);
+  border: 1px solid var(--bp-border);
+  border-radius: 2px;
+  padding: 3px 8px;
 }
 
 .filterText {
@@ -66,12 +70,14 @@
   background: none;
   border: none;
   outline: none;
-  color: #5a6a7e;
-  font-size: 0.65rem;
-  font-family: inherit;
+  color: var(--bp-light-2);
+  font-size: 11px;
+  font-family: var(--font-sans);
 }
 
-.filterText::placeholder { color: #1e2a3a; }
+.filterText::placeholder {
+  color: var(--bp-gray-3);
+}
 
 .severityFilters {
   display: flex;
@@ -79,103 +85,88 @@
 }
 
 .sevBtn {
-  background: none;
-  border: 1px solid rgba(255,255,255,0.06);
-  color: #2a3a4e;
-  font-size: 0.55rem;
-  font-family: inherit;
-  letter-spacing: 0.08em;
+  background: var(--bp-dark-3);
+  border: 1px solid var(--bp-border);
+  border-radius: 2px;
+  color: var(--bp-gray-4);
+  font-family: var(--font-code);
+  font-size: 9.5px;
   padding: 2px 7px;
-  cursor: pointer;
-  transition: all 120ms;
 }
 
 .sevBtnActive {
-  border-color: rgba(0, 212, 255, 0.4);
-  color: #00d4ff;
+  border-color: var(--bp-blue-4);
+  background: rgba(45, 114, 210, 0.2);
+  color: var(--bp-blue-5);
 }
-
-/* Feed */
 
 .feed {
   flex: 1;
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(0, 212, 255, 0.1) transparent;
 }
 
 .skeleton {
-  height: 72px;
+  height: 60px;
   margin: 8px 10px;
-  background: linear-gradient(90deg,
-    rgba(255,255,255,0.02) 0%,
-    rgba(255,255,255,0.05) 50%,
-    rgba(255,255,255,0.02) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-  0%   { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  border-radius: 3px;
+  background: var(--bp-dark-4);
 }
 
 .empty {
   display: grid;
   place-items: center;
-  height: 120px;
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  color: #1e2a3a;
+  height: 110px;
+  font-family: var(--font-code);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--bp-gray-4);
 }
 
-/* Cards */
-
 .card {
-  padding: 9px 12px;
-  border-bottom: 1px solid rgba(255,255,255,0.03);
-  transition: background 120ms;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--bp-border-subtle);
 }
 
 .card:hover {
-  background: rgba(0, 212, 255, 0.03);
+  background: rgba(45, 114, 210, 0.08);
 }
 
 .cardTop {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .sevBadge {
-  font-size: 0.55rem;
+  font-family: var(--font-code);
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 1px 6px;
+  letter-spacing: 0.08em;
+  padding: 1px 5px;
+  border-radius: 2px;
   border: 1px solid;
   flex-shrink: 0;
 }
 
 .sourceBadge {
-  font-size: 0.55rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-code);
+  font-size: 9.5px;
   flex-shrink: 0;
 }
 
 .time {
   margin-left: auto;
-  font-size: 0.58rem;
-  color: #1e2a3a;
+  font-family: var(--font-code);
+  font-size: 9.5px;
+  color: var(--bp-gray-4);
 }
 
 .cardTitle {
-  font-size: 0.75rem;
-  color: #8a9ab0;
+  font-size: 12px;
+  color: var(--bp-light-2);
   line-height: 1.35;
-  margin-bottom: 5px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin-bottom: 4px;
 }
 
 .cardMeta {
@@ -185,15 +176,11 @@
   margin-bottom: 5px;
 }
 
-.source {
-  font-size: 0.6rem;
-  color: #2a3a4e;
-}
-
+.source,
 .conflictScore {
-  font-size: 0.6rem;
-  color: #3a4a5e;
-  letter-spacing: 0.06em;
+  font-family: var(--font-code);
+  font-size: 10px;
+  color: var(--bp-gray-4);
 }
 
 .cardActions {
@@ -202,34 +189,31 @@
 }
 
 .watchBtn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: none;
-  border: 1px solid rgba(0, 212, 255, 0.2);
-  color: rgba(0, 212, 255, 0.5);
-  font-size: 0.58rem;
-  font-family: inherit;
-  letter-spacing: 0.06em;
+  background: var(--bp-dark-3);
+  border: 1px solid var(--bp-border-blue);
+  border-radius: 2px;
+  color: var(--bp-blue-5);
+  font-family: var(--font-code);
+  font-size: 9.5px;
   padding: 2px 7px;
-  cursor: pointer;
-  transition: all 120ms;
 }
 
 .watchBtn:hover {
-  border-color: rgba(0, 212, 255, 0.5);
-  color: #00d4ff;
+  background: rgba(45, 114, 210, 0.2);
 }
 
 .sourceLink {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.58rem;
-  color: #2a3a4e;
-  text-decoration: none;
-  letter-spacing: 0.04em;
-  transition: color 120ms;
+  font-family: var(--font-code);
+  font-size: 9.5px;
+  color: var(--bp-gray-4);
 }
 
-.sourceLink:hover { color: #5a6a7e; }
+.sourceLink:hover {
+  color: var(--bp-light-2);
+}

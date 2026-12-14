@@ -2,23 +2,25 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 24px;
-  background: var(--surface-color);
-  color: var(--foreground);
+  padding: 16px;
+  background: var(--bp-dark-2);
+  color: var(--bp-light-2);
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--bp-border);
 }
 
 .header h2 {
-  font-size: 1.25rem;
+  font-size: 14px;
   font-weight: 600;
   margin: 0;
-  color: var(--foreground);
+  color: var(--bp-light-3);
 }
 
 /* Mode badges */
