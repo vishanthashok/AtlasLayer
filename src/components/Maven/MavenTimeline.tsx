@@ -154,17 +154,17 @@ export function MavenTimeline({
               onKeyDown={(e) => {
                 if (e.key === 'ArrowLeft') {
                   e.preventDefault();
-                  setProgress((p) => Math.max(0.01, p - 0.05));
+                  setProgress((p) => Math.max(0, p - 0.05));
                 } else if (e.key === 'ArrowRight') {
                   e.preventDefault();
-                  setProgress((p) => Math.min(0.99, p + 0.05));
+                  setProgress((p) => Math.min(1, p + 0.05));
                 } else if (e.key === 'Home') {
                   e.preventDefault();
-                  setProgress(0.01);
+                  setProgress(0);
                 } else if (e.key === 'End') {
                   e.preventDefault();
                   setPlaying(false);
-                  setProgress(0.99);
+                  setProgress(1);
                 }
               }}
               role="slider"
