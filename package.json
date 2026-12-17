@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "test": "vitest run",
+    "migrate:firebase": "tsx scripts/migrate-supabase-to-firebase.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.92.0",
@@ -14,6 +16,7 @@
     "@mapbox/mapbox-gl-draw": "^1.5.1",
     "@mapbox/mapbox-gl-geocoder": "^5.1.2",
     "@react-google-maps/api": "^2.20.8",
+    "@sparticuz/chromium": "^133.0.0",
     "@supabase/supabase-js": "^2.105.3",
     "@turf/turf": "^7.3.5",
     "@upstash/redis": "^1.37.0",
@@ -23,12 +26,14 @@
     "d3-scale": "^4.0.2",
     "d3-scale-chromatic": "^3.1.0",
     "fast-xml-parser": "^5.7.3",
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
     "i18n-iso-countries": "^7.14.0",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.14.0",
     "mapbox-gl": "^3.23.0",
     "mapbox-gl-draw-rectangle-mode": "^1.0.4",
-    "@sparticuz/chromium": "^133.0.0",
+    "maplibre-gl": "^6.22.0",
     "next": "16.2.4",
     "puppeteer-core": "^24.42.0",
     "react": "19.2.4",
@@ -57,6 +62,7 @@
     "eslint-config-next": "16.2.4",
     "puppeteer": "^24.42.0",
     "tsx": "^4.21.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.7"
   }
 }

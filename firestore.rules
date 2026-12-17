@@ -1,0 +1,67 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // User-owned workspaces, watchlists, and preferences
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      match /workspaces/{workspaceId} {
+        allow read, write: if isOwner(uid);
+      }
+
+      match /watchlists/{itemId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    // Public read-only geospatial intelligence collections (server/Admin SDK writes only)
+    match /countries/{iso} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /travel_advisories/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /news_articles/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /social_signals/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /conflict_risk_scores/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /latest_conflict_scores/{iso} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Internal migration audit logs: Admin SDK only
+    match /migration_audit/{docId} {
+      allow read, write: if false;
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

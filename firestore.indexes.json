@@ -1,0 +1,37 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "news_articles",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "country_iso", "order": "ASCENDING" },
+        { "fieldPath": "published_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "conflict_risk_scores",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "country_iso", "order": "ASCENDING" },
+        { "fieldPath": "computed_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "travel_advisories",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "country_iso", "order": "ASCENDING" },
+        { "fieldPath": "fetched_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "workspaces",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        { "fieldPath": "module", "order": "ASCENDING" },
+        { "fieldPath": "updatedAt", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

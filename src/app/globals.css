@@ -103,6 +103,49 @@
   --font-code: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/* Professional Enterprise Light Theme */
+:root[data-theme="light"] {
+  --bp-black: #f4f6f8;
+  --bp-dark-1: #ffffff;
+  --bp-dark-2: #f8fafc;
+  --bp-dark-3: #ffffff;
+  --bp-dark-4: #edf1f5;
+  --bp-dark-5: #e2e8f0;
+  --bp-dark-6: #cbd5e1;
+  --bp-gray-1: #94a3b8;
+  --bp-gray-2: #64748b;
+  --bp-gray-3: #475569;
+  --bp-gray-4: #475569;
+  --bp-gray-5: #334155;
+  --bp-light-1: #1e293b;
+  --bp-light-2: #0f172a;
+  --bp-light-3: #0f172a;
+
+  --bp-border: rgba(15, 23, 42, 0.12);
+  --bp-border-subtle: rgba(15, 23, 42, 0.07);
+  --bp-border-strong: rgba(15, 23, 42, 0.22);
+  --bp-border-blue: rgba(33, 93, 176, 0.45);
+
+  --background: var(--bp-black);
+  --foreground: var(--bp-light-3);
+  --surface-color: var(--bp-dark-3);
+  --border-color: #d8e1e8;
+  --pv-bg: var(--bp-black);
+  --pv-surface: var(--bp-dark-3);
+  --pv-border: #d8e1e8;
+  --pv-text: var(--bp-light-3);
+  --pv-muted: var(--bp-gray-3);
+  --map-bg: #e8eef4;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.16);
+}
+
+:root[data-theme="light"],
+:root[data-theme="light"] body {
+  color-scheme: light;
+}
+
 html,
 body {
   max-width: 100vw;
