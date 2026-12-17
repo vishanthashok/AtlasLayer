@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { MavenLogoLockup } from '../../components/Maven/MavenLogo';
+import { getFirebaseClientAuth, isFirebaseClientConfigured } from '../../lib/firebase/client';
 import styles from './page.module.css';
 
 interface AuthState {
@@ -22,17 +23,19 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
+  const firebaseConfigured = isFirebaseClientConfigured();
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const supabaseConfigured = !!(supabaseUrl && supabaseKey);
+  const authProvider = firebaseConfigured ? 'firebase' : supabaseConfigured ? 'supabase' : 'none';
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
     setSuccess(null);
 
-    if (!supabaseConfigured) {
-      setError('Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to enable authentication.');
+    if (authProvider === 'none') {
+      setError('Authentication is not configured. Add Firebase (NEXT_PUBLIC_FIREBASE_*) environment variables.');
       return;
     }
 
@@ -43,6 +46,30 @@ export default function LoginPage() {
 
     setLoading(true);
     try {
+      if (authProvider === 'firebase') {
+        const auth = getFirebaseClientAuth();
+        if (!auth) throw new Error('Firebase Auth could not be initialized.');
+        const {
+          createUserWithEmailAndPassword,
+          signInWithEmailAndPassword,
+          updateProfile,
+        } = await import('firebase/auth');
+
+        if (mode === 'signup') {
+          const cred = await createUserWithEmailAndPassword(auth, form.email, form.password);
+          if (form.name.trim()) {
+            await updateProfile(cred.user, { displayName: form.name.trim() });
+          }
+          setSuccess('Account created via Firebase Auth. Redirecting to workspace…');
+          router.push('/');
+        } else {
+          await signInWithEmailAndPassword(auth, form.email, form.password);
+          router.push('/');
+        }
+        return;
+      }
+
+      // Preserved Supabase Auth fallback during staged migration
       const { createClient } = await import('@supabase/supabase-js');
       const supabase = createClient(supabaseUrl!, supabaseKey!);
 
@@ -72,16 +99,17 @@ export default function LoginPage() {
 
   return (
     <div className={styles.page}>
-      {/* Classification banner */}
-      <div className={styles.classBanner}>
-        UNCLASSIFIED // FOR DEMONSTRATION USE ONLY
-      </div>
-
       <div className={styles.card}>
         <div className={styles.logoWrap}>
           <MavenLogoLockup height={34} />
         </div>
-        <div className={styles.productName}>OPERATOR ACCESS</div>
+        <div className={styles.productName}>
+          {authProvider === 'firebase'
+            ? 'Workspace Sign In · Firebase Auth'
+            : authProvider === 'supabase'
+              ? 'Workspace Sign In · Legacy Auth'
+              : 'Workspace Sign In'}
+        </div>
 
         <div className={styles.modeTabs}>
           <button
@@ -96,19 +124,19 @@ export default function LoginPage() {
             onClick={() => { setMode('signup'); setError(null); }}
             type="button"
           >
-            Register
+            Create Account
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className={styles.form}>
           {mode === 'signup' && (
             <div className={styles.field}>
-              <label className={styles.label}>OPERATOR NAME</label>
+              <label className={styles.label}>Full Name</label>
               <input
                 type="text"
                 value={form.name}
-                onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                placeholder="Full name or alias"
+                onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                placeholder="Analyst name"
                 className={styles.input}
                 autoComplete="name"
               />
@@ -116,12 +144,12 @@ export default function LoginPage() {
           )}
 
           <div className={styles.field}>
-            <label className={styles.label}>EMAIL ADDRESS</label>
+            <label className={styles.label}>Email</label>
             <input
               type="email"
               value={form.email}
-              onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-              placeholder="operator@example.com"
+              onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+              placeholder="analyst@organization.com"
               className={styles.input}
               autoComplete="email"
               required
@@ -129,12 +157,12 @@ export default function LoginPage() {
           </div>
 
           <div className={styles.field}>
-            <label className={styles.label}>PASSWORD</label>
+            <label className={styles.label}>Password</label>
             <input
               type="password"
               value={form.password}
-              onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
-              placeholder={mode === 'signup' ? 'Min 8 characters' : '••••••••'}
+              onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
+              placeholder={mode === 'signup' ? 'Minimum 8 characters' : '••••••••'}
               className={styles.input}
               autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
               required
@@ -144,30 +172,31 @@ export default function LoginPage() {
           {error && <div className={styles.errorMsg}>{error}</div>}
           {success && <div className={styles.successMsg}>{success}</div>}
 
-          {!supabaseConfigured && (
+          {authProvider === 'none' && (
             <div className={styles.warningMsg}>
-              Supabase not configured — authentication disabled. Set{' '}
-              <code>NEXT_PUBLIC_SUPABASE_URL</code> and <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>.
+              Authentication is disabled until Firebase credentials (<code>NEXT_PUBLIC_FIREBASE_API_KEY</code>,{' '}
+              <code>NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN</code>, <code>NEXT_PUBLIC_FIREBASE_PROJECT_ID</code>) are configured.
+              You can still explore all public geospatial layers and live feeds without signing in.
             </div>
           )}
 
           <button
             type="submit"
             className={styles.submitBtn}
-            disabled={loading || !supabaseConfigured}
+            disabled={loading || authProvider === 'none'}
           >
-            {loading ? 'AUTHENTICATING…' : mode === 'signin' ? 'AUTHENTICATE' : 'CREATE ACCOUNT'}
+            {loading ? 'Signing in…' : mode === 'signin' ? 'Sign In' : 'Create Account'}
           </button>
         </form>
 
         <div className={styles.footer}>
-          <Link href="/" className={styles.backLink}>← Return to Hub</Link>
-          <Link href="/conflict" className={styles.guestLink}>Continue as Guest →</Link>
+          <Link href="/" className={styles.backLink}>← Map Workspace</Link>
+          <Link href="/" className={styles.guestLink}>Continue without sign-in →</Link>
         </div>
       </div>
 
       <div className={styles.pageFooter}>
-        AtlasLayer · Land Intelligence Platform · Demo Environment
+        AtlasLayer · Geospatial Intelligence Platform
       </div>
     </div>
   );

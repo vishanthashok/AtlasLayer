@@ -13,7 +13,13 @@ interface EnvSpec {
 const ENV_SPEC: EnvSpec[] = [
   // AI
   { key: 'ANTHROPIC_API_KEY', required: false, description: 'Anthropic Claude API key (Parcelis + Fieldstone AI analysis)' },
-  // Supabase
+  // Firebase (primary target backend)
+  { key: 'NEXT_PUBLIC_FIREBASE_API_KEY', required: false, description: 'Firebase Web API key' },
+  { key: 'NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN', required: false, description: 'Firebase Auth domain' },
+  { key: 'NEXT_PUBLIC_FIREBASE_PROJECT_ID', required: false, description: 'Firebase project ID' },
+  { key: 'NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET', required: false, description: 'Firebase Cloud Storage bucket' },
+  { key: 'FIREBASE_SERVICE_ACCOUNT_JSON', required: false, description: 'Firebase Admin SDK service account JSON (server writes)' },
+  // Supabase (preserved fallback until Firebase verification passes)
   { key: 'NEXT_PUBLIC_SUPABASE_URL', required: false, description: 'Supabase project URL' },
   { key: 'SUPABASE_SERVICE_ROLE_KEY', required: false, description: 'Supabase service-role key (server writes)' },
   { key: 'NEXT_PUBLIC_SUPABASE_ANON_KEY', required: false, description: 'Supabase anon key (read-only fallback)' },

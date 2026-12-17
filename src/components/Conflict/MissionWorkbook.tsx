@@ -95,12 +95,11 @@ export function MissionWorkbook() {
   function exportPDF() {
     if (!active) return;
     const content = [
-      `ATLASLAYER INTELLIGENCE WORKBOOK`,
-      `Classification: UNCLASSIFIED // FOR DEMO USE`,
-      `Investigation: ${active.name}`,
+      `ATLASLAYER GEOSPATIAL WORKBOOK`,
+      `Workspace: ${active.name}`,
       `Created: ${new Date(active.createdAt).toLocaleString()}`,
       `Exported: ${new Date().toLocaleString()}`,
-      `Operator: ${authorId}`,
+      `Analyst: ${authorId}`,
       ``,
       `== ANALYST NOTES (${active.notes.length}) ==`,
       ...active.notes.map(n =>
