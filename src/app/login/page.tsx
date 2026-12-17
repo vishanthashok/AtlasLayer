@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { MavenLogoLockup } from '../../components/Maven/MavenLogo';
 import styles from './page.module.css';
 
 interface AuthState {
@@ -78,8 +79,7 @@ export default function LoginPage() {
 
       <div className={styles.card}>
         <div className={styles.logoWrap}>
-          <div className={styles.logoDot} />
-          <span className={styles.logoText}>AtlasLayer</span>
+          <MavenLogoLockup height={34} />
         </div>
         <div className={styles.productName}>OPERATOR ACCESS</div>
 

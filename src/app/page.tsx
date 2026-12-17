@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Home, Sprout, Globe2, ArrowRight, Activity, Radio, Database, ShieldCheck, FileText } from 'lucide-react';
 import { MavenShell } from '../components/Maven/MavenShell';
+import { MavenLogoLockup } from '../components/Maven/MavenLogo';
 import styles from './page.module.css';
 
 const MODULES = [
@@ -59,6 +60,9 @@ export default function LandingPage() {
         <div className={styles.inner}>
           {/* Mission Header */}
           <header className={styles.hero}>
+            <div style={{ marginBottom: 14 }}>
+              <MavenLogoLockup height={40} />
+            </div>
             <div className={styles.eyebrowRow}>
               <span className={styles.eyebrow}>ATLASLAYER // FOUNDRY WORKSPACE LAUNCHER</span>
               <span className={styles.telemetryChip}>
